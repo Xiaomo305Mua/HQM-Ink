@@ -9,6 +9,8 @@ English | [简体中文](./README_zh.md)
 > [!TIP]
 > [Click here to view the Wiki for this fork.](./WIKI.md)
 
+## Introduction
+
 HQM adds a quest system to the game, which can be used to guide players or give rewards.
 
 It includes the following features:
