@@ -17,8 +17,7 @@ buildscript {
 
 apply plugin: 'forge'
 
-sourceCompatibility = 1.8
-targetCompatibility = 1.8
+
 
 version = modVersion
 group = modGroup
@@ -33,9 +32,6 @@ minecraft {
 }
 
 processResources {
-    inputs.property "version", project.version
-    inputs.property "mcversion", project.minecraft.version
-
     def p = { String k -> project.hasProperty(k) ? project.property(k) : "" }
     def mcModInfoProps = [
         'modId'           : p('modId'),
@@ -55,14 +51,10 @@ processResources {
     }
 
     from(sourceSets.main.resources.srcDirs) {
-        exclude '**/*.info'
+        exclude 'mcmod.info'
     }
 }
 
 dependencies {
     compile fileTree(dir: 'libs', include: '*.jar')
-}
-
-jar {
-    exclude "**/*.psd"
 }
