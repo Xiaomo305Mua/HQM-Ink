@@ -35,8 +35,21 @@ jobs:
         with:
           gradle-version: 4.4.1
 
+      - name: Resolve version
+        id: ver
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            VERSION="${GITHUB_REF#refs/tags/}"
+          else
+            VERSION=$(gh release view --repo "${{ github.repository }}" --json tagName -q .tagName 2>/dev/null || echo "305-Ink")
+            [[ -z "$VERSION" ]] && VERSION="305-Ink"
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
       - name: Build
-        run: gradle build --no-daemon
+        run: gradle build --no-daemon -PmodVersion=${{ steps.ver.outputs.version }}
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
